@@ -25,3 +25,13 @@
 ## Process
 - Ask before anything hard to undo; otherwise act once you know enough.
 - Before using "dynamic workflows", "ultra code" or any harness feature that immediately spawns a large swarm of subagents, always explain the tradeoffs and ask the user for explicit approval.
+
+## Code Comments & Workarounds
+- **Zero-comment default:** Do not write inline, block, or doc comments explaining *what* code does or *why* a workaround was chosen. Code must be self-explanatory through clear naming and strict types.
+- **No excuse comments:** Never write comments to justify hacks, timing workarounds (`setTimeout`, `sleep`), suppressed lint/type errors (`@ts-ignore`, `eslint-disable`), or skipped tests. If you feel the urge to write a comment explaining why something weird is necessary, stop and fix the underlying architectural issue instead.
+- **Allowed exceptions only:** Only include comments required by tooling or external constraints that cannot be changed in this codebase:
+  - License headers
+  - Third-party library, browser, or OS bugs (must include a link to the upstream issue)
+  - Public API/SDK docstrings if generating external docs
+- **Clean up as you go:** Remove stale, redundant, or narrating comments in any lines you touch.
+
